@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Dessert Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo" style="text-decoration: none;">
+        Dessert <span class="logo-accent">Luxe</span>
+      </a>
+      
+      <div class="header-controls">
+        <div class="city-selector">
+          <button class="city-tab active" data-city="dubai">Dubai</button>
+          <button class="city-tab" data-city="sharjah">Sharjah</button>
+          <button class="city-tab" data-city="ajman">Ajman</button>
+        </div>
+
+        <div class="user-menu">
+          <button class="btn btn-secondary btn-small" id="backBtn">← Back to Shop</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== CHECKOUT SECTION ========== -->
+  <section class="section">
+    <div class="checkout-container">
+      <!-- LEFT SIDE: CHECKOUT FORM -->
+      <div class="checkout-form">
+        <h2>Checkout</h2>
+
+        <!-- DELIVERY ADDRESS -->
+        <div class="form-group">
+          <h3 style="margin-bottom: var(--spacing-lg);">Delivery Address</h3>
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" required>
+          </div>
+          <div class="form-group">
+            <label for="city">City</label>
+            <select id="city" required>
+              <option value="">Select a city</option>
+              <option value="dubai">Dubai</option>
+              <option value="sharjah">Sharjah</option>
+              <option value="ajman">Ajman</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="address">Street Address</label>
+            <textarea id="address" rows="3" required></textarea>
+          </div>
+        </div>
+
+        <!-- LOYALTY REDEMPTION -->
+        <div class="form-group" style="background-color: var(--color-gray-light); padding: var(--spacing-lg); border-radius: var(--radius-md); margin-top: var(--spacing-2xl);">
+          <h3 style="margin-bottom: var(--spacing-lg);">Loyalty Rewards</h3>
+          <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+            <input type="checkbox" id="redeemPoints">
+            <label for="redeemPoints" style="margin-bottom: 0;">Redeem 100 points for 1 free dessert</label>
+          </div>
+          <p style="font-size: var(--font-size-sm); color: var(--color-text-dark); margin-top: var(--spacing-md);" id="pointsStatus">You have 0 points available</p>
+          
+          <div id="freeItemSelection" style="display: none; margin-top: var(--spacing-lg);">
+            <label for="freeItem">Select Free Dessert:</label>
+            <select id="freeItem">
+              <option value="">Choose a dessert</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <div class="form-group" style="margin-top: var(--spacing-2xl);">
+          <h3 style="margin-bottom: var(--spacing-lg);">Payment Method</h3>
+          
+          <div style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-lg); background-color: var(--color-gray-light); border-radius: var(--radius-md);">
+            <input type="radio" name="paymentMethod" value="cod" checked disabled style="width: 20px; height: 20px;">
+            <div>
+              <label style="margin-bottom: 0; font-weight: var(--font-weight-semibold); color: var(--color-text-brown);">
+                Cash on Delivery
+              </label>
+              <p style="font-size: var(--font-size-sm); color: var(--color-text-dark); margin: var(--spacing-xs) 0 0 0;">Pay when you receive your order</p>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: var(--spacing-2xl);" id="placeOrderBtn">Place Order</button>
+      </div>
+
+      <!-- RIGHT SIDE: ORDER SUMMARY -->
+      <div class="checkout-summary">
+        <h3 style="margin-bottom: var(--spacing-lg);">Order Summary</h3>
+
+        <!-- ITEMS -->
+        <div class="summary-section">
+          <div id="summaryItems" style="margin-bottom: var(--spacing-lg);">
+            <!-- Items will be populated here -->
+          </div>
+        </div>
+
+        <!-- SUBTOTAL -->
+        <div class="summary-section">
+          <div class="summary-item">
+            <span class="summary-label">Subtotal</span>
+            <span class="summary-value" id="subtotal"><span class="dirham-symbol"></span> 0</span>
+          </div>
+        </div>
+
+        <!-- LOYALTY DISCOUNT -->
+        <div class="summary-section" id="loyaltyDiscountSection" style="display: none;">
+          <div class="summary-item">
+            <span class="summary-label">Loyalty Discount (Free Item)</span>
+            <span class="summary-value" id="loyaltyDiscountAmount">-<span class="dirham-symbol"></span> 0</span>
+          </div>
+        </div>
+
+        <!-- DELIVERY FEE (SHOWN ONLY AT CHECKOUT) -->
+        <div class="delivery-fee-row">
+          <div class="summary-item">
+            <span class="summary-label">Delivery Fee</span>
+            <span class="summary-value" id="deliveryFee"><span class="dirham-symbol"></span> 0</span>
+          </div>
+          <p style="font-size: var(--font-size-sm); color: var(--color-text-dark); margin-top: var(--spacing-sm);" id="deliveryFeeNote">Select a city to calculate delivery fee</p>
+        </div>
+
+        <!-- TAX -->
+        <div class="summary-section">
+          <div class="summary-item">
+            <span class="summary-label">Tax (5%)</span>
+            <span class="summary-value" id="tax"><span class="dirham-symbol"></span> 0</span>
+          </div>
+        </div>
+
+        <!-- TOTAL -->
+        <div class="summary-section">
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="total"><span class="dirham-symbol"></span> 0</span>
+          </div>
+        </div>
+
+        <!-- ORDER NOTES -->
+        <div class="form-group">
+          <label for="notes">Special Instructions (Optional)</label>
+          <textarea id="notes" rows="3" placeholder="Any special requests or dietary requirements?"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONFIRMATION MODAL ========== -->
+  <div class="modal" id="confirmationModal">
+    <div class="modal-content">
+      <div style="text-align: center; padding: var(--spacing-2xl);">
+        <div style="font-size: 64px; margin-bottom: var(--spacing-lg);">✓</div>
+        <h2>Order Confirmed!</h2>
+        <p style="color: var(--color-text-dark); margin: var(--spacing-lg) 0;">Thank you for your order. You've earned <strong id="earnedPoints">0</strong> loyalty points!</p>
+        
+        <div style="background-color: var(--color-gray-light); padding: var(--spacing-lg); border-radius: var(--radius-md); margin: var(--spacing-lg) 0; text-align: left;">
+          <h4>Order Details</h4>
+          <div id="confirmationDetails" style="margin-top: var(--spacing-md);">
+            <!-- Order confirmation details -->
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-large" style="width: 100%;" onclick="window.location.href='index.html'">Continue Shopping</button>
+        <button class="btn btn-secondary" style="width: 100%; margin-top: var(--spacing-md);" onclick="window.location.href='dashboard.html'">View Orders</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "name": "luxury-dessert-delivery",
+  "version": "1.0.0",
+  "description": "Luxury 16K resolution dessert delivery website with admin pricing management and loyalty program",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server",
+    "start": "npx http-server",
+    "build": "echo 'Build script to be implemented'",
+    "test": "echo 'Test script to be implemented'"
+  },
+  "keywords": [
+    "dessert",
+    "delivery",
+    "luxury",
+    "e-commerce",
+    "loyalty"
+  ],
+  "author": "Dessert Luxe",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/luxury-dessert-delivery"
+  },
+  "cities": [
+    "Dubai",
+    "Sharjah",
+    "Ajman"
+  ],
+  "deliveryFees": {
+    "dubai": 20,
+    "sharjah": 25,
+    "ajman": 30
+  },
+  "loyaltyProgram": {
+    "pointsPerOrder": 10,
+    "pointsPerDirham": 1,
+    "redemptionThreshold": 100,
+    "redemptionValue": 1
+  },
+  "products": [
+    "Rice Pudding",
+    "Tiramisu",
+    "Kunafa with Mango",
+    "Kunafa with Cheese",
+    "Kunafa with Nuts"
+  ]
+}

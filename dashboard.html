@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Dessert Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo" style="text-decoration: none;">
+        Dessert <span class="logo-accent">Luxe</span>
+      </a>
+      
+      <div class="header-controls">
+        <div class="city-selector">
+          <button class="city-tab active" data-city="dubai">Dubai</button>
+          <button class="city-tab" data-city="sharjah">Sharjah</button>
+          <button class="city-tab" data-city="ajman">Ajman</button>
+        </div>
+
+        <div class="user-menu">
+          <div class="user-info">
+            <div class="user-name" id="userName">User</div>
+            <div class="user-role" id="userRole">Customer</div>
+          </div>
+
+          <button class="btn btn-secondary btn-small" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== DASHBOARD LAYOUT ========== -->
+  <div class="dashboard-layout">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="dashboard-sidebar">
+      <nav>
+        <div class="dashboard-nav-item active" data-section="orders">📦 Orders</div>
+        <div class="dashboard-nav-item" data-section="loyalty">⭐ Loyalty Program</div>
+        <div class="dashboard-nav-item" data-section="account">👤 Account</div>
+        <div class="dashboard-nav-item hidden admin-only" data-section="pricing">💰 Pricing Manager</div>
+        <div class="dashboard-nav-item hidden admin-only" data-section="products">🍰 Products</div>
+        <div class="dashboard-nav-item hidden admin-only" data-section="analytics">📊 Analytics</div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+      <!-- ORDERS SECTION -->
+      <div class="dashboard-section active" id="ordersSection">
+        <h2>Order History</h2>
+        <p style="margin: var(--spacing-lg) 0; color: var(--color-text-dark);">No orders yet. <a href="index.html">Start shopping!</a></p>
+        <div id="ordersList"></div>
+      </div>
+
+      <!-- LOYALTY SECTION -->
+      <div class="dashboard-section" id="loyaltySection">
+        <h2>Your Loyalty Rewards</h2>
+        
+        <div style="background-color: var(--color-gray-light); padding: var(--spacing-2xl); border-radius: var(--radius-lg); margin: var(--spacing-lg) 0;">
+          <div class="loyalty-badge">
+            <span class="points-amount" id="loyaltyPoints">0</span>
+            <span class="tier-name" id="loyaltyTier">Member</span>
+            <div class="progress-bar">
+              <div class="progress-fill" id="loyaltyProgress" style="width: 0%;"></div>
+            </div>
+            <p id="loyaltyProgressText">0 / 100 points to free dessert</p>
+          </div>
+        </div>
+
+        <h3>Points Ledger</h3>
+        <div id="pointsLedger" style="margin-top: var(--spacing-lg);">
+          <p style="color: var(--color-text-dark);">No transactions yet</p>
+        </div>
+
+        <h3 style="margin-top: var(--spacing-2xl);">Redemption Marketplace</h3>
+        <div id="redemptionOptions" style="margin-top: var(--spacing-lg); display: grid; gap: var(--spacing-lg);">
+          <div style="background-color: var(--color-gray-light); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+            <h4>Free Dessert</h4>
+            <p style="font-size: var(--font-size-sm); color: var(--color-text-dark); margin: var(--spacing-md) 0;">Get any dessert from our menu for free</p>
+            <p style="font-weight: var(--font-weight-bold); color: var(--color-accent-gold); margin-bottom: var(--spacing-md);">100 Points</p>
+            <button class="btn btn-primary" onclick="alert('Redemption will apply at checkout')">Claim</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCOUNT SECTION -->
+      <div class="dashboard-section" id="accountSection">
+        <h2>Account Settings</h2>
+        
+        <div style="margin: var(--spacing-2xl) 0;">
+          <h3>Profile Information</h3>
+          <form id="profileForm">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" value="User Name">
+            </div>
+            <div class="form-group">
+              <label for="accountEmail">Email</label>
+              <input type="email" id="accountEmail" value="user@example.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" value="">
+            </div>
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+          </form>
+        </div>
+
+        <div style="margin: var(--spacing-2xl) 0; padding: var(--spacing-lg); background-color: var(--color-gray-light); border-radius: var(--radius-md);">
+          <h3>Saved Addresses</h3>
+          <div id="savedAddresses" style="margin-top: var(--spacing-lg);">
+            <p style="color: var(--color-text-dark);">No saved addresses</p>
+          </div>
+          <button class="btn btn-secondary" style="margin-top: var(--spacing-lg);">Add New Address</button>
+        </div>
+      </div>
+
+      <!-- PRICING MANAGER (ADMIN ONLY) -->
+      <div class="dashboard-section admin-only" id="pricingSection">
+        <h2>Pricing Manager</h2>
+        <p style="margin: var(--spacing-md) 0; color: var(--color-text-dark);">Manage product prices by city</p>
+
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>Base Price</th>
+              <th>Dubai (Dhs)</th>
+              <th>Sharjah (Dhs)</th>
+              <th>Ajman (Dhs)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="pricingTableBody">
+            <!-- Rows will be populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PRODUCTS SECTION (ADMIN ONLY) -->
+      <div class="dashboard-section admin-only" id="productsSection">
+        <h2>Product Management</h2>
+        <button class="btn btn-primary" style="margin-bottom: var(--spacing-lg);">+ Add New Product</button>
+        
+        <div id="productsList" style="display: grid; gap: var(--spacing-lg);">
+          <!-- Products will be listed here -->
+        </div>
+      </div>
+
+      <!-- ANALYTICS SECTION (ADMIN ONLY) -->
+      <div class="dashboard-section admin-only" id="analyticsSection">
+        <h2>Analytics & Reports</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-lg); margin: var(--spacing-2xl) 0;">
+          <div style="background-color: var(--color-gray-light); padding: var(--spacing-lg); border-radius: var(--radius-md); text-align: center;">
+            <p style="font-size: var(--font-size-sm); color: var(--color-text-dark); margin-bottom: var(--spacing-sm);">Total Orders</p>
+            <p style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-accent-gold);" id="totalOrders">0</p>
+          </div>
+
+          <div style="background-color: var(--color-gray-light); padding: var(--spacing-lg); border-radius: var(--radius-md); text-align: center;">
+            <p style="font-size: var(--font-size-sm); color: var(--color-text-dark); margin-bottom: var(--spacing-sm);">Total Revenue</p>
+            <p style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-accent-gold);" id="totalRevenue"><span class="dirham-symbol"></span> 0</p>
+          </div>
+
+          <div style="background-color: var(--color-gray-light); padding: var(--spacing-lg); border-radius: var(--radius-md); text-align: center;">
+            <p style="font-size: var(--font-size-sm); color: var(--color-text-dark); margin-bottom: var(--spacing-sm);">Active Customers</p>
+            <p style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-accent-gold);" id="activeCustomers">0</p>
+          </div>
+        </div>
+
+        <h3>Revenue by City</h3>
+        <div style="margin-top: var(--spacing-lg);">
+          <div style="margin-bottom: var(--spacing-md);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+              <span>Dubai</span>
+              <span id="dubaiRevenue"><span class="dirham-symbol"></span> 0</span>
+            </div>
+            <div style="height: 8px; background-color: var(--color-border-light); border-radius: var(--radius-lg);">
+              <div style="height: 100%; background-color: var(--color-accent-gold); border-radius: var(--radius-lg); width: 0%;" id="dubaiBar"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: var(--spacing-md);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+              <span>Sharjah</span>
+              <span id="sharjahRevenue"><span class="dirham-symbol"></span> 0</span>
+            </div>
+            <div style="height: 8px; background-color: var(--color-border-light); border-radius: var(--radius-lg);">
+              <div style="height: 100%; background-color: var(--color-accent-rose-gold); border-radius: var(--radius-lg); width: 0%;" id="sharjahBar"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+              <span>Ajman</span>
+              <span id="ajmanRevenue"><span class="dirham-symbol"></span> 0</span>
+            </div>
+            <div style="height: 8px; background-color: var(--color-border-light); border-radius: var(--radius-lg);">
+              <div style="height: 100%; background-color: var(--color-accent-bronze); border-radius: var(--radius-lg); width: 0%;" id="ajmanBar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
